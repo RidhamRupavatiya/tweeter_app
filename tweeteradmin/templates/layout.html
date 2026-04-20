@@ -1,0 +1,81 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        {% block title %}
+        Tweeter
+        {% endblock  %}
+    </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container-fluid">
+        
+        <!-- Brand -->
+        <a class="navbar-brand" href="/tweet">Tweeter</a>
+
+        <!-- Toggle (mobile) -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navbar content -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+          <!-- Centered nav links -->
+          <ul class="navbar-nav mx-auto text-center">
+            <li class="nav-item">
+              <a class="nav-link" href="/tweet">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/tweet/feed">Tweets</a>
+            </li>
+          </ul>
+        
+          <!-- Right side -->
+          <div class="d-flex align-items-center gap-4">
+        
+            <!-- Search -->
+            <form class="d-flex" method="GET" action="{% url 'tweet:search' %}">
+              <input class="form-control me-2" type="search" name="q" placeholder="Search" value="{{ query|default:'' }}">
+              <button class="btn btn-outline-success" type="submit">Search</button>
+            </form>
+        
+            <!-- Auth buttons -->
+            <div class="d-flex align-items-center gap-2">
+              {% if user.is_authenticated %}
+                <span class="text-white">
+                  Hello, {{ user.username }}
+                </span>
+        
+                <form action="{% url 'logout' %}" method="post" class="mb-0">
+                  {% csrf_token %}
+                  <button class="btn btn-outline-danger btn-sm" type="submit">
+                    Logout
+                  </button>
+                </form>
+              {% else %}
+                <a class="btn btn-outline-light btn-sm" href="{% url 'login' %}">
+                  Login
+                </a>
+                <a class="btn btn-primary btn-sm" href="{% url 'tweet:register' %}">
+                  Register
+                </a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <div class="container">
+        {% block content %}
+        {% endblock  %}
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
+</body>
+</html>

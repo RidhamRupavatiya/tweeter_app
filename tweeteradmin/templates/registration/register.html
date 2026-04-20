@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+
+  <div class="card shadow-lg p-4" style="width: 100%; max-width: 400px;">
+    
+    <h3 class="text-center mb-4">Create Account</h3>
+
+    <form method="post">
+      {% csrf_token %}
+      
+      <div class="mb-6">
+        {{ form.as_p }}
+      </div>
+
+      <div class="d-grid">
+        <button class="btn btn-primary">Register</button>
+      </div>
+    </form>
+
+    <p class="text-center mt-3 mb-0">
+      Already have an account?
+      <a href="{% url 'login' %}">Login</a>
+    </p>
+
+  </div>
+
+</div>
+{% endblock %}
